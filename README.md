@@ -122,3 +122,17 @@ Precision/recall/F1 against known crashes is printed to stdout at the end of eac
 - [giotto-tda](https://giotto-ai.github.io/gtda-docs/) — TDA pipeline (Takens embedding, Vietoris-Rips, persistence diagrams)
 - [yfinance](https://github.com/ranaroussi/yfinance) — market data
 - numpy, pandas, matplotlib, seaborn, scikit-learn
+
+## Daily stride benchmark
+
+Run `python benchmark_stride.py` to isolate persistence computation for
+strides 1, 2 and 4. The script uses synthetic returns, the daily fixed
+embedding (dimension 3, delay 2), 31-point windows and one worker.
+It checks the retained windows and non-padding diagram points against
+stride 1. Embedding and window preparation are outside the timer.
+This measures the cost of coverage, not crash detection accuracy.
+
+Each case checks repeated outputs against a warm-up and reports median wall
+and process CPU times over three runs. Peak Python allocations are measured
+separately with `tracemalloc` and exclude some native memory. Compare runs
+on the same machine. No market data download is required.
